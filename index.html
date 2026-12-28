@@ -29,6 +29,35 @@
       inset: 0;
       pointer-events: none;
     }
+    .background-decor {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      color: #b83280;
+      opacity: .24;
+    }
+    .background-decor span {
+      position: absolute;
+      white-space: nowrap;
+      animation: float 5s ease-in-out infinite;
+    }
+    .decor-label {
+      padding: 10px 18px;
+      border: 2px solid rgba(255,255,255,.8);
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      font-size: clamp(14px, 2vw, 22px);
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    .decor-heart { font-size: clamp(28px, 5vw, 54px); }
+    .decor-one { top: 12%; left: 4%; transform: rotate(-12deg); }
+    .decor-two { top: 23%; right: 4%; transform: rotate(10deg); animation-delay: 1s !important; }
+    .decor-three { bottom: 17%; left: 7%; transform: rotate(8deg); animation-delay: 1.5s !important; }
+    .decor-four { right: 9%; bottom: 12%; transform: rotate(-9deg); animation-delay: .6s !important; }
+    .decor-five { top: 5%; right: 28%; animation-delay: 1.2s !important; }
+    .decor-six { bottom: 5%; left: 40%; animation-delay: .8s !important; }
     .card {
       position: relative;
       z-index: 2;
@@ -110,6 +139,14 @@
   </style>
 </head>
 <body>
+  <div class="background-decor" aria-hidden="true">
+    <span class="decor-label decor-one">TEAM ✨ TOGETHER</span>
+    <span class="decor-label decor-two">LOVE • LAUGHTER • 2027</span>
+    <span class="decor-label decor-three">BEST TEAM EVER 🎉</span>
+    <span class="decor-label decor-four">NEW YEAR MAGIC</span>
+    <span class="decor-heart decor-five">💖</span>
+    <span class="decor-heart decor-six">🥂</span>
+  </div>
   <canvas id="confetti" aria-hidden="true"></canvas>
   <main class="card">
     <span class="sparkle">✨</span>
@@ -119,7 +156,7 @@
     <div class="bow">🎀</div>
     <h1>Happy New Year<br>Dear Kaavya</h1>
     <div class="year">2027</div>
-    <p>May the new year bring us joy, success, beautiful memories, and lots of cute moments!</p>
+    <p>Here’s to a year full of love, laughter, team wins, and the sweetest memories together!</p>
     <div class="team">Made with love for Kaavya <span class="heart">💗</span></div>
   </main>
   <script>
