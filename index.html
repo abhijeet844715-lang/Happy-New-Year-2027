@@ -188,6 +188,10 @@
       color: #a64ea9;
       font-size: 16px;
       font-weight: 800;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     .gift-illustration {
       display: block;
@@ -196,6 +200,60 @@
       overflow: visible;
       filter: drop-shadow(0 6px 8px rgba(232,62,140,.2));
       animation: gift-bounce 2s ease-in-out infinite;
+    }
+    .gift-box:focus-visible {
+      outline: 3px solid #ec4899;
+      outline-offset: 8px;
+      border-radius: 16px;
+    }
+    .gift-page {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.9) 0 8%, transparent 9%),
+        linear-gradient(145deg, #fff1f8, #ffdce9 48%, #ecdfff);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.05);
+      transition: opacity .55s ease, transform .55s ease, visibility .55s ease;
+    }
+    .gift-page.open {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+    .gift-page h2 {
+      margin: 10px 0;
+      color: #db2777;
+      font-size: clamp(38px, 9vw, 78px);
+      line-height: 1;
+    }
+    .gift-page p {
+      color: #7c3aed;
+      font-size: clamp(18px, 4vw, 28px);
+    }
+    .gift-page .big-gift {
+      font-size: clamp(110px, 24vw, 180px);
+      filter: drop-shadow(0 16px 20px rgba(232,62,140,.18));
+      animation: gift-bounce 1.8s ease-in-out infinite;
+    }
+    .gift-close {
+      margin-top: 24px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: #ec4899;
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(236,72,153,.24);
     }
     .heart { display: inline-block; animation: beat 1.2s ease-in-out infinite; }
     canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
@@ -245,7 +303,7 @@
     <div class="year">2027</div>
     <p>Here’s to a year full of love, laughter, team wins, and the sweetest memories together!</p>
     <div class="team">Made with love for you <span class="heart">💗</span></div>
-    <div class="gift-box">
+    <button class="gift-box" id="gift-box" type="button" aria-controls="gift-page" aria-expanded="false">
       <svg class="gift-illustration" viewBox="0 0 96 84" aria-hidden="true">
         <path d="M47 29C33 28 28 17 36 13c8-4 16 4 12 16Zm2 0c14-1 19-12 11-16-8-4-16 4-12 16Z" fill="#8b5cf6"/>
         <rect x="17" y="34" width="62" height="44" rx="5" fill="#ff7eb3"/>
@@ -254,14 +312,37 @@
         <path d="M44 27h12v14H44z" fill="#ffd45c"/>
       </svg>
       <span>A little gift for you!</span>
-    </div>
+    </button>
   </main>
+  <section class="gift-page" id="gift-page" role="dialog" aria-modal="true" aria-labelledby="gift-title" aria-hidden="true">
+    <div class="big-gift" aria-hidden="true">🎁</div>
+    <h2 id="gift-title">For You, Kaavya!</h2>
+    <p>A whole year of smiles, love and beautiful moments 💗</p>
+    <button class="gift-close" id="gift-close" type="button">Back to greeting</button>
+  </section>
   <script>
     const intro = document.getElementById("intro");
     const introCopy = document.getElementById("intro-copy");
     const countdownNumber = document.getElementById("countdown-number");
     const greeting = document.getElementById("greeting");
+    const giftBox = document.getElementById("gift-box");
+    const giftPage = document.getElementById("gift-page");
+    const giftClose = document.getElementById("gift-close");
     let remaining = 10;
+
+    giftBox.addEventListener("click", () => {
+      giftPage.classList.add("open");
+      giftPage.setAttribute("aria-hidden", "false");
+      giftBox.setAttribute("aria-expanded", "true");
+      giftClose.focus();
+    });
+
+    giftClose.addEventListener("click", () => {
+      giftPage.classList.remove("open");
+      giftPage.setAttribute("aria-hidden", "true");
+      giftBox.setAttribute("aria-expanded", "false");
+      giftBox.focus();
+    });
 
     const countdownTimer = setInterval(() => {
       remaining -= 1;
