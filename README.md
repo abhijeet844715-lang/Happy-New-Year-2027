@@ -1,12 +1,12 @@
 # Happy-New-Year-2027
 
-# 🎀 Happy New Year 2027 🎀
+# 🎀 Happy New Year, Dear Kaavya! 🎀
 
-## ✨ To Our Amazing Team ✨
+## ✨ Wishing you a magical 2027 ✨
 
-May the new year bring us joy, success, beautiful memories, and lots of cute moments!
+May your new year bring you joy, success, beautiful memories, and lots of cute moments!
 
-💖 **Wishing you a sparkling and successful 2027!** 💖
+💖 **Have the sweetest, sparkliest 2027!** 💖
 
 ### Open the animated greeting
 
