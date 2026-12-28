@@ -58,6 +58,53 @@
     .decor-four { right: 9%; bottom: 12%; transform: rotate(-9deg); animation-delay: .6s !important; }
     .decor-five { top: 5%; right: 28%; animation-delay: 1.2s !important; }
     .decor-six { bottom: 5%; left: 40%; animation-delay: .8s !important; }
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 12px;
+      background: rgba(255, 242, 249, .66);
+      text-align: center;
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+    .intro-copy {
+      color: #a64ea9;
+      font-size: clamp(20px, 5vw, 34px);
+      font-weight: 800;
+      padding: 0 18px;
+    }
+    .countdown-number {
+      color: #e83e8c;
+      font-size: clamp(100px, 28vw, 190px);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 8px 26px rgba(232, 62, 140, .22);
+      animation: count-pop .9s ease-in-out infinite;
+    }
+    .rocket {
+      position: absolute;
+      bottom: 8%;
+      left: calc(50% - 35px);
+      font-size: 64px;
+      opacity: 0;
+      transform: rotate(-45deg);
+    }
+    .burst {
+      position: absolute;
+      top: 12%;
+      left: 0;
+      width: 100%;
+      color: #e83e8c;
+      font-size: clamp(42px, 12vw, 88px);
+      opacity: 0;
+      transform: scale(.2);
+    }
+    .intro.launching .rocket { animation: rocket-launch 1.2s cubic-bezier(.3,.7,.2,1) forwards; }
+    .intro.celebrating .burst { animation: firework-burst 1.2s ease-out forwards; }
+    .intro.finished { opacity: 0; visibility: hidden; }
     .card {
       position: relative;
       z-index: 2;
@@ -75,7 +122,12 @@
       box-shadow: 0 24px 70px rgba(124,58,237,.18);
       backdrop-filter: blur(12px);
       padding: 48px 24px;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(.94);
+      transition: opacity .8s ease, transform .8s ease, visibility .8s ease;
     }
+    .card.revealed { visibility: visible; opacity: 1; transform: scale(1); }
     .sparkle {
       position: absolute;
       font-size: 26px;
@@ -132,6 +184,16 @@
     @keyframes float { 50% { transform: translateY(-12px) rotate(3deg); } }
     @keyframes twinkle { to { transform: scale(.55) rotate(35deg); opacity: .45; } }
     @keyframes beat { 50% { transform: scale(1.25); } }
+    @keyframes count-pop { 50% { transform: scale(1.12); } }
+    @keyframes rocket-launch { to { bottom: 72%; opacity: 1; } }
+    @keyframes firework-burst {
+      20% { opacity: 1; transform: scale(1.25); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .intro, .card { transition-duration: .01ms; }
+    }
     @media (max-height: 650px) {
       .card { margin: 2vh auto; min-height: 480px; }
       .bow { font-size: 42px; }
@@ -148,7 +210,13 @@
     <span class="decor-heart decor-six">🥂</span>
   </div>
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <main class="card">
+  <section class="intro" id="intro" aria-live="polite" aria-label="New Year countdown">
+    <div class="intro-copy" id="intro-copy">A little New Year surprise for you</div>
+    <div class="countdown-number" id="countdown-number">10</div>
+    <div class="rocket" aria-hidden="true">🚀</div>
+    <div class="burst" aria-hidden="true">✨ 🎆 💖 🎉</div>
+  </section>
+  <main class="card" id="greeting" aria-hidden="true">
     <span class="sparkle">✨</span>
     <span class="sparkle">💖</span>
     <span class="sparkle">🎀</span>
@@ -160,6 +228,34 @@
     <div class="team">Made with love for Kaavya <span class="heart">💗</span></div>
   </main>
   <script>
+    const intro = document.getElementById("intro");
+    const introCopy = document.getElementById("intro-copy");
+    const countdownNumber = document.getElementById("countdown-number");
+    const greeting = document.getElementById("greeting");
+    let remaining = 10;
+
+    const countdownTimer = setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0) {
+        countdownNumber.textContent = remaining;
+        return;
+      }
+
+      clearInterval(countdownTimer);
+      countdownNumber.textContent = "";
+      introCopy.textContent = "Here comes your surprise!";
+      intro.classList.add("launching");
+      setTimeout(() => {
+        intro.classList.remove("launching");
+        intro.classList.add("celebrating");
+        setTimeout(() => {
+          intro.classList.add("finished");
+          greeting.setAttribute("aria-hidden", "false");
+          greeting.classList.add("revealed");
+        }, 1200);
+      }, 1200);
+    }, 1000);
+
     const canvas = document.getElementById("confetti");
     const ctx = canvas.getContext("2d");
     let pieces = [];
